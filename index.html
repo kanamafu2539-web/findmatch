@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>高校find×match｜神奈川県高校マッチング診断</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+:root{--bg:#eef3fb;--bg2:#dce6f8;--card:rgba(255,255,255,.8);--bd:rgba(20,50,110,.12);--tx:#0e1a33;--mu:#5b6b88;--ac:#3b6cff;--ac2:#14c8c0;--ac3:#8a5cff;--sh:0 12px 40px rgba(40,70,140,.15);--fill:rgba(255,255,255,.7);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#070b18;--bg2:#0e1736;--card:rgba(20,29,58,.74);--bd:rgba(150,180,255,.16);--tx:#eaf0ff;--mu:#97a7ca;--sh:0 12px 44px rgba(0,0,0,.5);--fill:rgba(255,255,255,.05)}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Noto Sans JP','Plus Jakarta Sans',system-ui,sans-serif;color:var(--tx);background:radial-gradient(60% 50% at 85% -5%,rgba(138,92,255,.28),transparent),radial-gradient(55% 45% at 5% 5%,rgba(20,200,192,.25),transparent),linear-gradient(160deg,var(--bg),var(--bg2));background-attachment:fixed;padding-bottom:48px}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:22px 0 8px}
+.logo{display:flex;gap:12px;align-items:center}
+.mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:800 14px 'Plus Jakarta Sans',sans-serif;color:#fff;letter-spacing:-.02em;background:linear-gradient(135deg,var(--ac),var(--ac3));box-shadow:0 8px 24px rgba(59,108,255,.45)}
+h1{margin:0;font:800 22px 'Plus Jakarta Sans','Noto Sans JP';letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:11px;color:var(--mu);margin-top:2px}
+.pill{font-size:11px;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--fill);color:var(--mu);backdrop-filter:blur(10px)}
+.pill.g{background:linear-gradient(90deg,var(--ac),var(--ac3));color:#fff;border:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:26px;box-shadow:var(--sh);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden}
+.bar{height:6px;background:var(--bd)}.bar i{display:block;height:100%;width:12%;background:linear-gradient(90deg,var(--ac2),var(--ac),var(--ac3));border-radius:0 6px 6px 0;transition:width .4s}
+.meta{display:flex;justify-content:space-between;gap:8px;padding:16px 22px 0;font-size:12px;font-weight:700;color:var(--mu)}
+.meta b{color:var(--ac);background:rgba(59,108,255,.12);padding:4px 12px;border-radius:99px}
+#body{padding:18px 22px 24px}
+.fade{animation:f .35s ease both}@keyframes f{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{font-size:22px;font-weight:900;margin:6px 0 4px;letter-spacing:-.01em}
+.lead{font-size:13px;color:var(--mu);margin:0 0 18px;line-height:1.7}
+h4{font-size:13px;margin:18px 0 8px;font-weight:700}
+.g{display:grid;gap:10px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:560px){.g3.m1,.g4{grid-template-columns:1fr 1fr}.g2.s1{grid-template-columns:1fr}}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;border:1.5px solid var(--bd);background:var(--fill);transition:.2s}
+.opt:hover{transform:translateY(-2px);border-color:var(--ac)}
+.opt.on{border-color:var(--ac);background:linear-gradient(135deg,rgba(59,108,255,.18),rgba(20,200,192,.12));box-shadow:0 6px 22px rgba(59,108,255,.25)}
+.opt em{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--bd);transition:.2s}.opt.on em{border-color:var(--ac);background:radial-gradient(circle,var(--ac) 40%,transparent 45%)}.opt.v em{display:none}.opt b{display:block;font-size:13.5px}.opt small{display:block;font-size:11px;color:var(--mu);margin-top:2px;line-height:1.5;font-weight:400}
+.opt.v{flex-direction:column;text-align:center;justify-content:center}
+.box{border:1px solid var(--bd);background:var(--fill);border-radius:20px;padding:16px}
+select,input[type=text],textarea{width:100%;font:inherit;font-size:14px;color:var(--tx);background:var(--fill);border:1.5px solid var(--bd);border-radius:14px;padding:12px 14px;outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--ac)}
+select option{color:#111}
+.big{text-align:center;font:900 64px 'Plus Jakarta Sans';letter-spacing:-.04em;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+input[type=range]{width:100%;accent-color:var(--ac);height:8px}
+.chip{all:unset;cursor:pointer;font-size:12px;font-weight:700;padding:7px 13px;border-radius:99px;border:1px solid var(--bd);background:var(--fill);margin:0 6px 6px 0}.chip:hover{border-color:var(--ac);color:var(--ac)}
+.nav{display:flex;justify-content:space-between;padding:14px 22px;border-top:1px solid var(--bd)}
+.btn{all:unset;cursor:pointer;font-weight:800;font-size:14px;padding:12px 24px;border-radius:15px;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac3));box-shadow:0 8px 22px rgba(59,108,255,.4);transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn.go{background:linear-gradient(135deg,var(--ac2),var(--ac))}
+.btn.ghost{background:var(--fill);color:var(--tx);box-shadow:none;border:1px solid var(--bd)}.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+.hide{display:none!important}
+.hero{text-align:center;padding:26px 18px;margin:18px 0}
+.hero h2{font-size:26px}
+.rk{position:relative;padding:22px;margin-top:16px}.rk.first{border:1.5px solid var(--ac);box-shadow:0 14px 50px rgba(59,108,255,.35)}
+.rank{position:absolute;top:0;right:0;font-size:12px;font-weight:800;padding:6px 16px;border-radius:0 0 0 14px;background:var(--bd);color:var(--mu)}.first .rank{background:linear-gradient(90deg,var(--ac),var(--ac3));color:#fff}
+.tags span{display:inline-block;font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;margin:0 6px 6px 0;background:rgba(59,108,255,.12);color:var(--ac)}
+.tags .e{background:rgba(20,200,192,.15);color:#0aa59e}
+.rk h3{font-size:21px;font-weight:900;margin:6px 0 2px;padding-right:60px}
+.flex{display:flex;gap:18px;flex-wrap:wrap}.flex>div:first-child{flex:1;min-width:240px}
+.side{min-width:170px;text-align:center;background:var(--fill);border:1px solid var(--bd);border-radius:20px;padding:14px}
+.side .n{font:900 40px 'Plus Jakarta Sans';background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.radar{width:140px;height:140px}.ax{display:flex;justify-content:space-between;font-size:9px;color:var(--mu);font-weight:700}
+.desc{font-size:13px;line-height:1.8;background:var(--fill);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:10px 0}
+.why{font-size:12px;line-height:1.8;color:var(--mu)}.warn{font-size:12px;line-height:1.7;margin-top:8px;padding:9px 12px;border-radius:12px;background:rgba(245,158,11,.14);color:#b45309}
+@media(prefers-color-scheme:dark){.warn{color:#fbbf24}.tags .e{color:#5eead4}}
+.sm{font-size:12px;padding:9px 14px;border-radius:12px}
+.note{font-size:12px;line-height:1.9;color:var(--mu);padding:16px 18px;margin-top:16px}
+.note b{color:var(--tx)}
+#log{height:300px;overflow:auto;padding:14px;border-radius:18px;background:var(--fill);border:1px solid var(--bd);display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.8}
+.bb{max-width:86%;padding:10px 14px;border-radius:16px;border:1px solid var(--bd)}.bb.ai{background:var(--card);border-top-left-radius:4px}.bb.me{align-self:flex-end;background:linear-gradient(135deg,var(--ac),var(--ac3));color:#fff;border:0;border-top-right-radius:4px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#f59e0b;color:#fff;font-weight:700;font-size:13px;padding:11px 20px;border-radius:14px;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+</style></head>
+<body><div class="wrap">
+<header><div class="logo"><div class="mark">F×M</div><div><h1>高校find<em>×</em>match</h1><div class="sub">在校生アンケート×AI分析 神奈川県高校選びシミュレーター</div></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill g">神奈川県全域版</span><span class="pill">● 実測アンケート重み＆厳密時間フィルター</span></div></header>
+
+<main>
+<section id="sv" class="card" style="margin-top:12px">
+<div class="bar"><i id="pg"></i></div>
+<div class="meta"><b id="sb"></b><span id="st"></span></div>
+<div id="body"></div>
+<div class="nav"><button class="btn ghost" id="pv" onclick="go(-1)">← 戻る</button><button class="btn" id="nx" onclick="go(1)">進む →</button></div>
+</section>
+
+<section id="rs" class="hide">
+<div class="card hero"><span class="pill g">診断完了・アンケート重み反映済み</span><h2 style="margin-top:12px">あなたにマッチする高校ランキング</h2>
+<div style="margin-top:8px"><span class="pill">最重視：<span id="rp"></span></span> <span class="pill">アンケートで重視される傾向：通学時間・偏差値</span></div></div>
+<div id="rank"></div>
+
+<div class="card note"><b>在校生アンケートからのヒント</b><br>
+・「選んで良かった基準」では<b>通学時間の短さ</b>と<b>身の丈に合った偏差値</b>を挙げる声が目立ちます。<br>
+・入学後の後悔では<b>課題の多さ・授業時間の長さ・通学のしんどさ・偏差値が高すぎた</b>がよく出てきます。<br>
+・指定校推薦の取りやすさ、土曜授業の有無、学食も、実際に通って初めて気づくポイントです。</div>
+
+<div class="card" style="padding:22px;margin-top:16px">
+<h3 style="margin:0;font-size:19px;font-weight:900">AI高校相性相談室</h3>
+<p class="lead" style="margin:4px 0 12px">「〇〇高校は自分に合ってる？」「入りたい部活はある？」など自由に質問できます<br><span style="font-size:11px">※質問と診断条件はGoogleのAI（Gemini）に送信されます。名前・学校名・連絡先などの個人情報は入力しないでください。1日の回数に上限があります。</span></p>
+<div class="desc" style="margin:0 0 12px;font-size:12px"><b>引き継がれた診断条件：</b><span id="sum"></span></div>
+<div id="log"></div>
+<div id="ld" class="hide" style="font-size:12px;color:var(--ac);font-weight:700;margin:8px 2px">AI進路アドバイザーが条件と高校データを照合中…</div>
+<div id="qq" style="margin:12px 0 4px"></div>
+<div style="display:flex;gap:8px"><input type="text" id="aq" placeholder="例：横須賀高校は自分に合ってる？ / 湘南高校と鎌倉高校ならどっち？" onkeydown="if(event.key==='Enter')ask()"><button class="btn" style="padding:12px 20px;white-space:nowrap" onclick="ask()">聞く</button></div>
+</div>
+
+<div class="card note"><b>【注意】</b><br>・本結果は、アンケート集計データと入力条件に基づく統計的・相対的な推定であり、合格可能性や学校生活への適合性を断定するものではありません。<br>・通学時間は、主要路線の駅間所要時間と各校の最寄り駅からの徒歩・バス時間を合算した概算です（乗換待ち・ダイヤは考慮していません）。偏差値・部活動の状況も年度で変わります。実際の経路は必ず乗換案内で確認してください。最終判断は学校説明会・文化祭への参加や最新の募集要項で確認してください。<br>・収録している高校データ量や個人の好みによる限界があります。</div>
+<div style="text-align:center;margin-top:18px"><button class="btn ghost" onclick="reset()">↺ 最初からもう一度診断する</button></div>
+</section>
+</main></div>
+
+<script>
+const D=`yokosuka|県立横須賀高校|u|横須賀市|c|67|ym|bal|sbkwa|陸上 ラグビー テニス 弓道 吹奏楽|5|三浦半島を代表する伝統進学校。SSH指定で国公立進学に強い。|三浦半島トップ進学校
+oppama|県立追浜高校|u|横須賀市|c|57|ym|act|sbkdwl|ダンス 陸上 テニス バレー 軽音|4|部活も行事も全力。進学サポートも手厚い文武両道校。|文武両道・人気校
+yokosuka_sogo|市立横須賀総合高校|u|横須賀市|c|51|ym|free|skdwla|ダンス 美術 演劇 パソコン 写真|3|単位制の総合学科。多彩な選択科目と綺麗な校舎が魅力。|単位制・自由な学び
+otsu|県立横須賀大津高校|u|横須賀市|c|53|ym|bal|sbkwa|バレー テニス 弓道 茶道 華道|4|海を望む伝統校。落ち着いた環境でバランス良く進学指導。|伝統・海辺の学び舎
+zushi|県立逗子葉山高校|u|逗子市|c|46|ym|free|sbkdla|サーフィン ヨット ダンス 軽音|3|緑と海に囲まれた自由な校風。基礎から多様な進路まで支援。|自然豊か・のびのび
+yokosuka_minami|県立横須賀南高校|u|横須賀市|c|39|ym|bal|sbka|福祉 家庭 パソコン 卓球 美術|2|福祉やビジネスも学べるアットホームな高校。基礎からじっくり。|丁寧サポート・実践
+miura_gakuen|三浦学苑高校|v|横須賀市|c|47|ym|act|sbkdwa|サッカー 野球 吹奏楽 ダンス 剣道 柔道|4|多彩なコースと全国レベルの部活が魅力の私立校。|コース多彩・部活強豪
+yokosuka_gakuin|横須賀学院高校|v|横須賀市|c|52|ym|aca|sbkwla|チアダンス ハンドベル 演劇 テニス 弓道|4|青学提携枠など指定校推薦が豊富なキリスト教系私立。|青学提携・指定校充実
+suiran|県立横浜翠嵐高校|u|横浜市神奈川区|c|74|yc|aca|sbkwa|弦楽 クイズ研究 陸上 テニス 弓道|5|県内最難関。東大・京大・国公立へ圧倒的な合格実績。|県内最高峰・超進学校
+hiranuma|県立横浜平沼高校|u|横浜市西区|c|65|yc|free|skdwla|ダンス 弦楽 ハンドボール テニス 軽音|5|横浜駅徒歩圏の伝統進学校。自由で穏やかな校風。|横浜駅近・伝統校
+kawawa|県立川和高校|u|横浜市都筑区|c|69|yn|act|sbkwd|陸上 テニス バレー ダンス 吹奏楽|5|文武両道を高水準で実践。部活加入率が高く行事も全力。|文武両道の名門
+suiryo|横浜翠陵高校|v|横浜市緑区|c|48|yn|aca|skwa|テニス バドミントン 吹奏楽 美術 パソコン|4|丁寧な学習サポートとアットホームな校風。面倒見が強み。|面倒見◎
+seifu|横浜清風高校|v|横浜市保土ケ谷区|c|44|yc|bal|bkwld|ダンス テニス 卓球 茶道 軽音|3|コース別のきめ細かな指導と充実した指定校推薦。|部活・指定校◎
+shinei|県立新栄高校|u|横浜市都筑区|c|41|yn|free|skdla|ダンス 軽音 バドミントン バレー 美術|3|明るくのびのびした公立校。生徒の仲が良く行事も盛り上がる。|のびのび校風
+totsuka|市立戸塚高校|u|横浜市戸塚区|c|58|ys|act|sbwad|吹奏楽 ダンス 陸上 テニス 水泳|4|吹奏楽や伝統行事に強い活気ある校風。難関大実績も安定。|大人気・文武両道
+kanazawa|市立金沢高校|u|横浜市金沢区|c|63|ys|free|sbkwdl|ダンス 陸上 弓道 テニス 軽音|5|自主自律の自由な市立進学校。駅から近く勉強と部活を両立。|自主自律・市立進学校
+maioka|県立舞岡高校|u|横浜市戸塚区|c|48|ys|bal|sbkwa|野球 テニス バレー 美術 パソコン|3|自然に囲まれた落ち着いた環境。大学・専門進学まで丁寧に支援。|落ち着いた環境
+asano|浅野高校 (男子校)|v|横浜市神奈川区|b|72|yc|aca|sbkw|ボクシング ハンドボール 陸上 物理 鉄道研究|5|広大なキャンパスと難関国公立・医学部実績の伝統男子校。|超難関・男子校
+tama|県立多摩高校|u|川崎市多摩区|c|68|kw|free|sbkwld|ギターアンサンブル ダンス 陸上 テニス 軽音|5|川崎トップの自由な進学校。生徒主体の文化祭と高い現役進学率。|川崎トップ・自由校風
+tachibana|市立橘高校|u|川崎市中原区|c|55|kw|act|sbkw|バレー 陸上 テニス バドミントン|4|スポーツ科学コース併設。充実した施設と文武両道で人気。|充実設備・文武両道
+yurigaoka|県立百合丘高校|u|川崎市麻生区|c|45|kw|bal|sbwlad|ダンス テニス バドミントン 軽音 美術|3|学習・部活・行事のバランスが良い親しみやすい公立校。|安心のバランス
+shonan|県立湘南高校|u|藤沢市|c|73|sh|act|sbkwla|陸上 ラグビー テニス 水泳 弦楽 合唱|5|「日本一」の体育祭と超難関大実績を誇るエリート伝統校。|文武両道の極み
+kamakura|県立鎌倉高校|u|鎌倉市|c|66|sh|free|sbkdla|テニス バレー ダンス 陸上 軽音|5|海の見えるロケーションと自由で明るい校風の人気進学校。|海辺の人気進学校
+fujisawa_nishi|県立藤沢西高校|u|藤沢市|c|56|sh|bal|sbkdla|ダンス テニス バドミントン バレー 軽音|4|湘南の自由な風土と確かな学習指導を両立する実力校。|湘南人気校
+nishihama|県立茅ヶ崎西浜高校|u|茅ヶ崎市|c|43|sh|free|sbkdl|サーフィン ダンス テニス 軽音 バレー|3|海が近く開放的。明るくフレンドリーなアットホーム校。|湘南シーサイド
+kamakura_jogakuin|鎌倉女学院高校 (女子校)|v|鎌倉市|g|63|sh|aca|wad|茶道 華道 演劇 ダンス 吹奏楽|5|気品ある伝統女子校。きめ細かな教育と高い進学実績。|上品・伝統女子校
+atsugi|県立厚木高校|u|厚木市|c|68|ko|aca|sbkw|陸上 テニス 弓道 水泳 科学|5|県央筆頭の進学校。落ち着いた環境でハイレベルな学び。|県央トップ進学校
+zama|県立座間高校|u|座間市|c|59|ko|bal|sbkwd|サッカー 創作舞踊 ダンス 陸上 テニス|4|県央の中堅実力校。部活も盛んで着実な大学進学が可能。|文武両道・堅実
+yamato_minami|県立大和南高校|u|大和市|c|41|ko|act|skwa|バレー バドミントン 卓球 美術|2|部活が盛んで元気な高校。地域に根ざした暖かい校風。|地域密着
+odawara|県立小田原高校|u|小田原市|c|66|ks|free|sbkwa|陸上 弓道 テニス 水泳 演劇 科学|5|県西の伝統進学校。自主自律と難関大への高い合格力。|県西の伝統進学校
+hadano|県立秦野高校|u|秦野市|c|58|ks|bal|sbkwl|陸上 テニス バレー 弦楽 軽音|4|丹沢を望む自然豊かな進学校。丁寧な大学進学指導が定評。|自然豊か・堅実進学
+seisho|県立西湘高校|u|小田原市|c|53|ks|act|sbkdw|テニス 陸上 バレー ダンス|3|海と山に囲まれた明るい校風。行事も部活も楽しめる。|明るい文武両道
+ashigara|県立足柄高校|u|南足柄市|c|42|ks|bal|sbka|弓道 卓球 バドミントン 美術 家庭|2|地域に愛されるアットホームな高校。一人ひとりを応援。|県西・アットホーム`.split('\n').map(l=>{const a=l.split('|');return{id:a[0],name:a[1],sec:a[2]=='u'?'public':'private',city:a[3],type:a[4]=='c'?'coed':a[4]=='b'?'boys':'girls',dev:+a[5],zone:a[6],atmo:a[7],clubs:a[8],kw:a[9].split(' '),car:+a[10],desc:a[11],badge:a[12]}});
+const R=[['ym','横須賀・三浦エリア','横須賀市/逗子市/三浦市/葉山町',['横須賀中央駅','衣笠駅','追浜駅','久里浜駅','逗子・葉山駅','三浦海岸駅']],['yc','横浜市中央部','西区/中区/南区/神奈川区/保土ケ谷区',['横浜駅','桜木町駅','みなとみらい駅','保土ケ谷駅','上大岡駅']],['yn','横浜市北部','港北区/青葉区/都筑区/緑区/鶴見区',['日吉駅','菊名駅','センター南駅','あざみ野駅','鶴見駅']],['ys','横浜市南部','戸塚区/港南区/金沢区/栄区/磯子区',['戸塚駅','大船駅','金沢文庫駅','港南台駅','洋光台駅']],['kw','川崎エリア','川崎区/中原区/高津区/多摩区/宮前区/麻生区',['川崎駅','武蔵小杉駅','溝の口駅','登戸駅','新百合ヶ丘駅']],['sh','湘南エリア','藤沢市/鎌倉市/茅ヶ崎市/平塚市/寒川町',['藤沢駅','鎌倉駅','茅ヶ崎駅','平塚駅','辻堂駅']],['ko','県央エリア','相模原市/大和市/厚木市/海老名市/座間市/綾瀬市',['相模大野駅','相模原駅','町田駅','本厚木駅','海老名駅','大和駅']],['ks','県西エリア','小田原市/秦野市/伊勢原市/南足柄市/大磯町',['小田原駅','秦野駅','伊勢原駅','大雄山駅','大磯駅']]];
+const Z=R.map(r=>r[0]);
+const EG='横浜-桜木町:3,横浜-みなとみらい:6,横浜-保土ケ谷:5,横浜-上大岡:12,横浜-鶴見:8,横浜-戸塚:10,横浜-川崎:10,横浜-菊名:10,横浜-日吉:16,横浜-武蔵小杉:17,横浜-センター南:22,横浜-大船:18,横浜-藤沢:24,横浜-横須賀中央:34,横浜-金沢文庫:24,横浜-逗子・葉山:33,横浜-大和:22,桜木町-洋光台:19,洋光台-港南台:3,洋光台-金沢文庫:25,上大岡-金沢文庫:10,港南台-大船:11,保土ケ谷-戸塚:6,戸塚-大船:5,戸塚-藤沢:10,大船-藤沢:6,大船-鎌倉:5,大船-逗子・葉山:12,鎌倉-逗子・葉山:5,藤沢-辻堂:4,辻堂-茅ヶ崎:4,茅ヶ崎-平塚:7,平塚-大磯:6,大磯-小田原:14,小田原-大雄山:20,小田原-秦野:24,秦野-伊勢原:6,伊勢原-本厚木:8,平塚-伊勢原:25,本厚木-海老名:7,海老名-相模大野:12,海老名-大和:18,相模大野-大和:7,大和-藤沢:18,相模大野-町田:8,町田-相模原:10,町田-菊名:25,町田-新百合ヶ丘:12,川崎-武蔵小杉:10,川崎-溝の口:20,川崎-鶴見:6,武蔵小杉-日吉:5,武蔵小杉-溝の口:10,溝の口-登戸:6,登戸-新百合ヶ丘:8,溝の口-あざみ野:12,あざみ野-センター南:7,日吉-菊名:8,日吉-センター南:15,横須賀中央-金沢文庫:14,横須賀中央-追浜:14,横須賀中央-久里浜:12,横須賀中央-衣笠:12,横須賀中央-逗子・葉山:25,追浜-金沢文庫:10,追浜-逗子・葉山:22,久里浜-衣笠:8,久里浜-三浦海岸:10,衣笠-逗子・葉山:15,金沢文庫-逗子・葉山:24';
+const GR={};EG.split(',').forEach(e=>{const[p,m]=e.split(':'),[a,b]=p.split('-');(GR[a]=GR[a]||{})[b]=+m;(GR[b]=GR[b]||{})[a]=+m});
+const AT={};`yokosuka=横須賀中央:10
+oppama=追浜:12
+yokosuka_sogo=久里浜:10
+otsu=横須賀中央:20/追浜:18
+zushi=逗子・葉山:15
+yokosuka_minami=久里浜:15
+miura_gakuen=衣笠:8
+yokosuka_gakuin=横須賀中央:10
+suiran=横浜:15
+hiranuma=横浜:10
+kawawa=センター南:18
+suiryo=センター南:20
+seifu=保土ケ谷:12
+shinei=センター南:12
+totsuka=戸塚:12
+kanazawa=金沢文庫:13
+maioka=戸塚:15
+asano=横浜:17
+tama=登戸:15
+tachibana=武蔵小杉:10
+yurigaoka=新百合ヶ丘:12
+shonan=辻堂:15/藤沢:15
+kamakura=鎌倉:20/藤沢:24
+fujisawa_nishi=藤沢:20
+nishihama=茅ヶ崎:18
+kamakura_jogakuin=鎌倉:8
+atsugi=本厚木:18
+zama=相模大野:20/海老名:22
+yamato_minami=大和:15
+odawara=小田原:15
+hadano=秦野:15
+seisho=小田原:20
+ashigara=大雄山:15`.split('\n').forEach(l=>{const[id,r]=l.split('=');AT[id]=r.split('/').map(x=>{const[n,a]=x.split(':');return[n,+a]})});
+let DM={};
+function dijk(st){const s=st.replace(/駅$/,''),d={},q=new Set(Object.keys(GR));q.forEach(k=>d[k]=1e9);if(!(s in d))return d;d[s]=0;while(q.size){let u=null;q.forEach(k=>{if(u==null||d[k]<d[u])u=k});if(d[u]>=1e9)break;q.delete(u);for(const v in GR[u])if(d[u]+GR[u][v]<d[v])d[v]=d[u]+GR[u][v]}return d}
+function commute(h){return Math.round(Math.min(...AT[h.id].map(([n,a])=>(DM[n]??1e9)+a))+3)}
+const S={gender:'',type:'',sector:'any',region:'yc',station:'横浜駅',limit:35,dev:50,atmo:'bal',clubs:[],custom:'',career:'pri',other:'',prio:'commute',strict:true};
+const PN={commute:'通学時間',deviation:'偏差値',atmosphere:'校風・雰囲気',club:'部活動の活発さ',career:'進学実績'};
+const AN={free:'自由で自主性を重んじる校風',bal:'規律と自由のバランスが良い校風',aca:'学習サポート・大学受験に手厚い校風',act:'部活動や行事が非常に盛んな校風'};
+let cur=1,ranked=[],QQ=[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const O=(k,v,ic,t,s='',cls='')=>`<button class="opt ${cls}${S[k]==v?' on':''}" onclick="pick('${k}','${v}')"><em></em><span><b>${t}</b><small>${s}</small></span></button>`;
+const CL=[['s','⚽','サッカー部'],['b','⚾','野球部'],['k','🏀','バスケ部'],['d','💃','ダンス部'],['w','🎺','吹奏楽・音楽'],['l','🎸','軽音楽部'],['a','🎨','美術・文芸'],['n','✨','こだわらない']];
+const devLabel=v=>v<=42?'基礎重視校レンジ（のびのび成長し実用スキルも学べる）':v<=49?'中堅チャレンジ校レンジ（学習と個性のバランス・部活も充実）':v<=56?'中堅上位・実力校レンジ（中核私大・推薦進学を強力サポート）':v<=65?'上位・難関進学校レンジ（国公立・有名私大を目指す環境）':'超難関・伝統エリート校レンジ（最高レベルの学習環境）';
+const ST=[
+['基本設定（性別・校種・設置区分）','あなたの性別と、希望する学校タイプを教えてください','男子校・女子校・共学や、公立・私立の希望に合わせて候補をフィルタリングします。',()=>`<h4>① あなたの性別</h4><div class="g g2">${O('gender','male','👦','男子')}${O('gender','female','👧','女子')}</div><h4>② 男女区分（共学・別学）</h4><div class="g g2 s1">${O('type','coed','🏫','共学のみを希望','男女共学の高校から探す')}${O('type','any','✨','こだわらない（別学も可）','共学・男子校/女子校すべて対象')}</div><h4>③ 設置区分（公立・私立）</h4><div class="g g3">${O('sector','public','🏛️','公立中心')}${O('sector','private','🏢','私立中心')}${O('sector','any','🌈','どちらでも')}</div>`],
+['居住エリア・通学限界時間','どこから通いますか？（通学限界時間）','アンケートでも「通学時間」は最重視されています。希望時間を超える高校は厳しく減点・除外します。',()=>{const r=R[Z.indexOf(S.region)];return`<div class="g g2 s1"><div><h4>① お住まいの地域（神奈川県全域）</h4><select onchange="S.region=this.value;S.station=R[Z.indexOf(this.value)][3][0];view()">${R.map(x=>`<option value="${x[0]}"${x[0]==S.region?' selected':''}>${x[1]}（${x[2]}）</option>`).join('')}</select><h4>② 最寄り駅の目安</h4><select onchange="S.station=this.value">${r[3].map(s=>`<option${s==S.station?' selected':''}>${s}</option>`).join('')}</select></div><div class="box"><h4 style="margin-top:0">許容できる最大の通学時間</h4><div class="g g2">${O('limit',20,'','20分以内','超近場希望','v')}${O('limit',35,'','35分以内','平均的','v')}${O('limit',50,'','50分以内','電車通学標準','v')}${O('limit',70,'','70分以内','遠くても可','v')}</div><label style="display:flex;gap:8px;margin-top:14px;font-size:12px;font-weight:700;cursor:pointer"><input type="checkbox" ${S.strict?'checked':''} onchange="S.strict=this.checked">通学時間オーバーの高校を強制的に除外・大幅減点する（推奨）</label></div></div>`}],
+['希望・目標偏差値（35〜75）','学力レベル・目標とする偏差値','偏差値35〜50以下の高校から最難関校まで、希望レベルに合わせてマッチングします。',()=>`<div class="box" style="max-width:560px;margin:auto"><div style="text-align:center;font-size:12px;color:var(--mu)">現在の希望・目標偏差値</div><div class="big" id="dv">${S.dev}</div><div style="text-align:center"><span class="pill" id="dl">${devLabel(S.dev)}</span></div><input type="range" min="35" max="75" value="${S.dev}" oninput="dev(this.value)" style="margin:22px 0 6px"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mu);font-weight:700"><span>35 基礎重視</span><span>45</span><span>55</span><span>65</span><span>75 最難関</span></div><h4>希望レンジで一発設定</h4>${[40,46,55,67].map(v=>`<button class="chip" onclick="dev(${v},1)">偏差値 ${v}${v==67?' 以上':' 前後'}</button>`).join('')}</div>`],
+['理想の校風・雰囲気','どんな雰囲気の高校が理想ですか？','校則・制服・行事の雰囲気など、あなたの理想に近い校風を選んでください。',()=>`<div class="g g2 s1">${O('atmo','free','🎨','自由で自主性を重んじる校風','校則が比較的緩やかで個性や自主性を尊重する雰囲気。私服可・単位制など。')}${O('atmo','bal','🏫','規律と自由のバランスが良い校風','定番の制服があり、勉強も行事も平均以上にバランス良く楽しめる環境。')}${O('atmo','aca','✍️','学習サポート・大学受験に手厚い校風','補習や個別面談が充実し、落ち着いて将来に向けた勉強に集中できる。')}${O('atmo','act','🏆','部活動や行事が非常に盛んな校風','運動部・文化部が活発。体育祭や文化祭が熱く盛り上がる。')}</div>`],
+['入りたい部活動（選択＋自由記述）','興味のある・入りたい部活動は？','ボタンから選ぶか、下の入力欄に入りたい部活名（例：弓道部、陸上部、茶道部）を自由に記入してください。',()=>`<div class="g g4">${CL.map(c=>`<button class="opt v${S.clubs.includes(c[0])?' on':''}" onclick="club('${c[0]}')"><b>${c[2]}</b></button>`).join('')}</div><div class="box" style="margin-top:14px"><b style="font-size:13px">入りたい部活動の自由記述（複数可・任意）</b><input type="text" style="margin-top:8px" value="${esc(S.custom)}" oninput="S.custom=this.value" placeholder="例：弓道部、陸上部、バレー部、テニス部、茶道部、パソコン部など"><div class="lead" style="margin:8px 0 0;font-size:11px">※入力した部活動が盛んな高校に加点し、「AI相性相談室」でもその部活の有無や雰囲気を詳しく分析します。</div></div>`],
+['卒業後の進路イメージ','高校卒業後の進路イメージは？','大学合格実績や指定校推薦枠の多さ、専門分野への進学サポートなど、進路方針に合わせて評価します。',()=>`<div class="g g3 m1">${O('career','nat','🎓','国公立・難関私立大学','共通テスト突破、GMARCH以上の現役合格を目標にしたい。')}${O('career','pri','🏫','中堅私立大・指定校推薦等','評定を維持し、指定校推薦や一般選抜で大学へ進学。')}${O('career','flex','🤝','専門学校・就職・まだ未定','実用的な資格取得や多様な選択肢をじっくり考えたい。')}</div>`],
+['その他のこだわり（自由記述）','その他のこだわり・重視したいことはありますか？','制服のデザイン、バイト可否、校舎の綺麗さ、駅からの近さなど、自由に入力できます（任意）。',()=>`<div class="box"><textarea rows="3" oninput="S.other=this.value" placeholder="例：制服がかわいい学校がいい、駅から歩いて通いやすい学校、行事や文化祭が楽しい学校など">${esc(S.other)}</textarea><div style="margin-top:12px">${['制服がかわいい・おしゃれ','校舎が綺麗・設備が充実','指定校推薦枠が多い','行事が盛り上がる'].map(t=>`<button class="chip" onclick="tag('${t}')">＋ ${t}</button>`).join('')}</div></div>`],
+['最も重視する項目の決定','この中で最も重視する項目を1つ選んでください','アンケートの平均重みに、選んだ最重視項目へ「+1.0」の補正を加えて最終マッチ率を計算します。',()=>`<div class="g">${O('prio','commute','⏰',`通学時間（希望の${S.limit}分以内に無理なく通えること）`)}${O('prio','deviation','🧠','偏差値（自分の学力・目標レベルに合っていること）')}${O('prio','atmosphere','🎭','校風や雰囲気（自由さ・落ち着き・行事の楽しさ）')}${O('prio','club','⚽','部活動の活発さ（入りたい部活で充実すること）')}${O('prio','career','📈','進学実績・進路サポート（将来の進路実現力）')}</div>`]];
+function view(anim){const s=ST[cur-1];pg.style.width=cur/8*100+'%';sb.textContent=`ステップ ${cur} / 8`;st.textContent=s[0];
+body.innerHTML=`<div class="${anim?'fade':''}"><h2>${s[1]}</h2><p class="lead">${s[2]}</p>${s[3]()}</div>`;
+pv.disabled=cur==1;nx.className='btn'+(cur==8?' go':'');nx.textContent=cur==8?'マッチ率を診断する':'進む →'}
+function pick(k,v){S[k]=/^\d+$/.test(v)?+v:v;view()}
+function club(c){if(c=='n')S.clubs=['n'];else{S.clubs=S.clubs.filter(x=>x!='n');const i=S.clubs.indexOf(c);i>-1?S.clubs.splice(i,1):S.clubs.push(c)}view()}
+function dev(v,sync){S.dev=+v;dv.textContent=v;dl.textContent=devLabel(+v);if(sync)document.querySelector('input[type=range]').value=v}
+function tag(t){if(!S.other.includes(t))S.other=S.other?S.other+'、'+t:t;view()}
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2800)}
+function go(d){if(d>0){if(cur==1&&!S.gender)return toast('あなたの性別を選択してください！');if(cur==1&&!S.type)return toast('男女区分（共学・こだわらない）を選択してください！');if(cur==8)return calc()}cur+=d;view(1);scrollTo({top:0,behavior:'smooth'})}
+function calc(){
+const toks=S.custom?S.custom.split(/[、,\s　・/]+/).map(s=>s.replace(/部$/,'').trim()).filter(Boolean):[];
+const cl=S.clubs.filter(c=>c!='n');
+DM=dijk(S.station);
+const out=D.map(h=>{
+if(S.type=='coed'&&h.type!='coed')return{...h,m:-999};
+if(h.type=='boys'&&S.gender!='male')return{...h,m:-999};
+if(h.type=='girls'&&S.gender!='female')return{...h,m:-999};
+const com=commute(h);
+const w={commute:S.prio=='commute'?6:5,deviation:S.prio=='deviation'?6:5,atmosphere:S.prio=='atmosphere'?3:2,club:S.prio=='club'?4:3,career:S.prio=='career'?5:4};
+const over=com-S.limit;let cs;
+if(over<=0)cs=Math.max(70,100-com*.6);else cs=S.strict?Math.max(-200,40-over*18):Math.max(0,75-over*8);
+const ds=Math.max(0,100-Math.abs(h.dev-S.dev)*6);
+let as=55;const pr=[['free','act'],['act','free'],['bal','aca'],['aca','bal']];
+if(h.atmo==S.atmo)as=100;else if(pr.some(p=>p[0]==S.atmo&&p[1]==h.atmo))as=78;
+let cb=82;
+if(cl.length||toks.length){let m=0;cl.forEach(c=>{if(h.clubs.includes(c))m++});toks.forEach(t=>{if(h.kw.some(k=>k.includes(t)||t.includes(k))||h.desc.includes(t))m++});cb=m>0?Math.min(100,70+m*15):35}
+let ca;if(S.career=='nat')ca=h.car==5?100:h.car==4?72:35;else if(S.career=='pri')ca=h.car==4?100:h.car==5?88:58;else ca=h.car<=3?100:72;
+const sb=S.sector=='any'?0:(h.sec==S.sector?4:-6);
+const tw=w.commute+w.deviation+w.atmosphere+w.club+w.career;
+let m=Math.round((cs*w.commute+ds*w.deviation+as*w.atmosphere+cb*w.club+ca*w.career)/tw)+sb;
+if(over>0&&S.strict)m-=over*5;
+return{...h,com,cs:Math.max(0,cs),ds,as,cb,ca,m:Math.max(0,Math.min(99,m)),over}});
+ranked=out.filter(s=>s.m>=0).sort((a,b)=>b.m-a.m);show()}
+function radar(v){const p=(i,k)=>{const a=i*Math.PI*2/5-Math.PI/2;return[(70+Math.cos(a)*54*k).toFixed(1),(70+Math.sin(a)*54*k).toFixed(1)].join(',')};const ring=k=>[0,1,2,3,4].map(i=>p(i,k)).join(' ');return`<svg viewBox="0 0 140 140" class="radar">${[.4,.7,1].map(k=>`<polygon points="${ring(k)}" fill="none" stroke="var(--bd)"/>`).join('')}<polygon points="${v.map((s,i)=>p(i,Math.max(10,Math.min(100,s))/100)).join(' ')}" fill="var(--ac)" fill-opacity=".3" stroke="var(--ac)" stroke-width="2"/></svg>`}
+function show(){
+sv.classList.add('hide');rs.classList.remove('hide');rp.textContent=PN[S.prio];
+const r=R[Z.indexOf(S.region)];const cl=[...S.clubs.filter(c=>c!='n').map(c=>CL.find(x=>x[0]==c)[2]),S.custom].filter(Boolean).join('・')||'特になし';
+sum.textContent=` 居住地：${r[1]}（${S.station}） / 偏差値：${S.dev}前後 / 通学上限：${S.limit}分以内 / 校風：${AN[S.atmo]} / 部活：${cl}`;
+const a=ranked[0]?ranked[0].name:'県立横須賀高校',b=ranked[1]?ranked[1].name:'県立追浜高校';
+QQ=[`${a}は本当に自分に合ってる？`,`${a}と${b}の雰囲気や部活の違いは？`,'私の希望条件に合う他の候補校も教えて！'];
+qq.innerHTML=QQ.map((q,i)=>`<button class="chip" onclick="ask(QQ[${i}])">${esc(q)}</button>`).join('');
+log.innerHTML='';bub('ai','診断お疲れさまでした！あなたの条件とランキング結果をもとに進路相談にお答えします。\nランキング外の学校でも**「〇〇高校は自分に合ってる？」**と入力すれば、通学時間・偏差値・希望部活と照らし合わせて分析します。');
+const n=Math.min(3,ranked.length);
+if(!n){rank.innerHTML='<div class="card" style="padding:30px;text-align:center"><h3>条件に一致する高校が見つかりませんでした</h3><p class="lead">通学時間や校種などの条件を少し広げて再度お試しください。</p></div>'}
+else rank.innerHTML=ranked.slice(0,n).map((h,i)=>{
+const sec=h.sec=='public'?'公立':'私立',ok=h.com<=S.limit;
+let why=`希望偏差値（${S.dev}前後）に近い<b>偏差値${h.dev}</b>の${sec}高校です。`+(ok?`${S.station}からの想定通学時間は<b>約${h.com}分</b>で、希望の${S.limit}分以内に収まります。`:`想定通学時間は約${h.com}分ですが、希望条件との総合バランスが高く評価されました。`)+`アンケートで重視度が高い「通学時間・偏差値」に加え、最重視した「${PN[S.prio]}」との相性が良好です。`;
+const wn=[];if(h.dev-S.dev>=6)wn.push('希望より偏差値が高め。先輩アンケートでは「偏差値が高すぎた」「課題が多すぎた」という後悔が見られます。');if(h.com>S.limit)wn.push(`想定通学時間が上限を約${h.over}分超えています。`);else if(h.com>=45)wn.push('通学45分以上。「遠くて通学がしんどい」は後悔の定番です。');
+return`<div class="card rk ${i?'':'first'}"><div class="rank">${i?i+1+'位':'1位 BEST MATCH'}</div><div class="tags"><span style="background:var(--bd);color:var(--mu)">${sec}</span><span>${h.badge}</span><span>偏差値 ${h.dev}</span><span class="e">通学目安 約${h.com}分</span></div><div class="flex"><div><h3>${i+1}位：${h.name}（${h.m}%）</h3><div style="font-size:11px;color:var(--mu)">神奈川県${h.city} | ${{coed:'男女共学',boys:'男子校',girls:'女子校'}[h.type]}</div><div class="desc">${h.desc}</div><div class="why"><b style="color:var(--ac)">マッチ理由と今後のアクション</b><br>${why}</div>${wn.map(t=>`<div class="warn">注意：${t}</div>`).join('')}<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="ask('${h.name}は自分に合ってる？メリットと注意点を教えて！')">AIに「${h.name}は自分に合ってる？」と聞く</button><button class="btn ghost sm" onclick="cp('${h.name}',${h.m},${h.com})">結果をコピー</button></div></div><div class="side"><div style="font-size:11px;color:var(--mu);font-weight:700">総合マッチ率</div><div class="n">${h.m}<span style="font-size:18px">%</span></div>${radar([h.cs,h.ds,h.as,h.cb,h.ca])}<div class="ax"><span>通学</span><span>偏差値</span><span>校風</span><span>部活</span><span>進路</span></div></div></div></div>`}).join('');
+if(ranked[0]&&ranked[0].m>=75&&window.confetti)confetti({particleCount:60,spread:65,origin:{y:.5}});
+scrollTo({top:0,behavior:'smooth'})}
+function cp(n,m,c){const t=document.createElement('textarea');t.value=`【高校find×match診断結果】\n${n}（マッチ率 ${m}% / 通学約${c}分）`;t.style.cssText='position:fixed;left:-9999px';document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('診断結果をコピーしました！')}catch(e){toast('コピーに失敗しました')}t.remove()}
+function reset(){cur=1;rs.classList.add('hide');sv.classList.remove('hide');view(1);scrollTo({top:0,behavior:'smooth'})}
+function bub(role,text){const d=document.createElement('div');d.className='bb '+(role=='me'?'me':'ai');d.innerHTML=esc(text).replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');log.appendChild(d);log.scrollTop=log.scrollHeight}
+const API_URL='https://YOUR-WORKER.workers.dev'; // ←WorkerのURLに書き換える
+const DAILY_MAX=5; // 1端末あたりの1日の質問上限（目安。本当の上限はWorker側）
+const LSK='fm_ai_'+new Date().toISOString().slice(0,10);
+const getUsed=()=>{try{return +localStorage.getItem(LSK)||0}catch(e){return 0}};
+const addUsed=()=>{try{localStorage.setItem(LSK,getUsed()+1)}catch(e){}};
+async function ask(q){
+q=(typeof q=='string'?q:aq.value).trim();if(!q)return;
+if(q.length>200)return toast('質問は200字以内でお願いします');
+aq.value='';bub('me',q);
+if(API_URL.includes('YOUR-WORKER')){bub('ai','AI相談は準備中です。');return}
+if(getUsed()>=DAILY_MAX){bub('ai',`今日のAI相談は${DAILY_MAX}回までです。また明日お試しください。診断結果はこのまま使えます。`);return}
+ld.classList.remove('hide');
+try{
+const r=R[Z.indexOf(S.region)];
+const conditions=`性別: ${S.gender=='male'?'男子':'女子'} / 校種: ${S.type=='coed'?'共学のみ':'別学も可'} / 設置区分: ${S.sector}
+居住地・最寄り駅: ${r[1]} / ${S.station}
+希望通学時間上限: ${S.limit}分以内 / 目標偏差値: ${S.dev}前後 / 希望の校風: ${AN[S.atmo]}
+希望部活動: ${S.clubs.filter(c=>c!='n').join(',')||'なし'} / 自由記述: ${S.custom||'なし'} / その他: ${S.other||'なし'} / 最重視: ${PN[S.prio]}`;
+const top3=ranked.slice(0,3).map((s,i)=>`${i+1}位: ${s.name}（マッチ率${s.m}%, 偏差値${s.dev}, 通学目安約${s.com}分）`).join('\n');
+const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,conditions:conditions.slice(0,1200),top3:top3.slice(0,600)})});
+const j=await res.json().catch(()=>({}));
+if(res.status==429){bub('ai',j.message||'今日のAI相談は上限に達しました。また明日お試しください。');return}
+if(!res.ok||!j.text)throw new Error('api');
+addUsed();bub('ai',j.text)
+}catch(e){bub('ai','回答を取得できませんでした。少し時間をおいて再度お試しください。')}
+finally{ld.classList.add('hide')}}
+view(1);
+</script></body></html>
