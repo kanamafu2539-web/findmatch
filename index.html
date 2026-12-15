@@ -250,18 +250,20 @@ scrollTo({top:0,behavior:'smooth'})}
 function cp(n,m,c){const t=document.createElement('textarea');t.value=`【高校find×match診断結果】\n${n}（マッチ率 ${m}% / 通学約${c}分）`;t.style.cssText='position:fixed;left:-9999px';document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('診断結果をコピーしました！')}catch(e){toast('コピーに失敗しました')}t.remove()}
 function reset(){cur=1;rs.classList.add('hide');sv.classList.remove('hide');view(1);scrollTo({top:0,behavior:'smooth'})}
 function bub(role,text){const d=document.createElement('div');d.className='bb '+(role=='me'?'me':'ai');d.innerHTML=esc(text).replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');log.appendChild(d);log.scrollTop=log.scrollHeight}
-const API_URL='https://YOUR-WORKER.workers.dev'; // ←WorkerのURLに書き換える
+const API_URL='https://findmatch-ai.kanamafu2539.workers.dev';
 const DAILY_MAX=5; // 1端末あたりの1日の質問上限（目安。本当の上限はWorker側）
-const LSK='fm_ai_'+new Date().toISOString().slice(0,10);
+const LSK='fm_ai_'+new Date(Date.now()+9*3600e3).toISOString().slice(0,10); // 日本時間の日付で集計
+let asking=false;
 const getUsed=()=>{try{return +localStorage.getItem(LSK)||0}catch(e){return 0}};
 const addUsed=()=>{try{localStorage.setItem(LSK,getUsed()+1)}catch(e){}};
 async function ask(q){
+if(asking)return toast('回答を待っています。少し待ってください');
 q=(typeof q=='string'?q:aq.value).trim();if(!q)return;
 if(q.length>200)return toast('質問は200字以内でお願いします');
 aq.value='';bub('me',q);
 if(API_URL.includes('YOUR-WORKER')){bub('ai','AI相談は準備中です。');return}
 if(getUsed()>=DAILY_MAX){bub('ai',`今日のAI相談は${DAILY_MAX}回までです。また明日お試しください。診断結果はこのまま使えます。`);return}
-ld.classList.remove('hide');
+asking=true;ld.classList.remove('hide');
 try{
 const r=R[Z.indexOf(S.region)];
 const conditions=`性別: ${S.gender=='male'?'男子':'女子'} / 校種: ${S.type=='coed'?'共学のみ':'別学も可'} / 設置区分: ${S.sector}
@@ -275,6 +277,6 @@ if(res.status==429){bub('ai',j.message||'今日のAI相談は上限に達しま�
 if(!res.ok||!j.text)throw new Error('api');
 addUsed();bub('ai',j.text)
 }catch(e){bub('ai','回答を取得できませんでした。少し時間をおいて再度お試しください。')}
-finally{ld.classList.add('hide')}}
+finally{asking=false;ld.classList.add('hide')}}
 view(1);
 </script></body></html>
